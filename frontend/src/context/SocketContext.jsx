@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
 
+const BACKEND_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+
 const SocketContext = createContext();
 
 /**
@@ -15,7 +17,7 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     if (token) {
       // Socket.io bağlantısı kur
-      const newSocket = io('http://localhost:5000', {
+      const newSocket = io(BACKEND_URL, {
         auth: { token }
       });
 
